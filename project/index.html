@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>BUAA签到</title>
+</head>
+<body>
+
+<h2>BUAA课程签到</h2>
+
+<input id="student_id" placeholder="输入学号">
+<br><br>
+
+<button onclick="sign()">签到</button>
+<button onclick="check()">查询未签到</button>
+
+<pre id="result"></pre>
+
+<script>
+function sign() {
+    let id = document.getElementById("student_id").value;
+
+    fetch('/sign', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: 'student_id=' + id
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("result").innerText = data.msg;
+    });
+}
+
+function check() {
+    let id = document.getElementById("student_id").value;
+
+    fetch('/check', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: 'student_id=' + id
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("result").innerText =
+            data.course.join('\n');
+    });
+}
+</script>
+
+</body>
+</html>
